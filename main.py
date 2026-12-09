@@ -217,6 +217,9 @@ class Bot:
         return self._buy_toward(st, asset, t, P["target_w"])
 
     def _buy_toward(self, st, asset, t, target_w):
+        if any(s is not st and s.pending is not None and s.pending[2] != t
+               for s in self.assets.values()):
+            return HOLD  # another asset's fill is not yet visible: defer
         e = self.equity()
         if e <= 0:
             return HOLD
