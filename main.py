@@ -32,10 +32,10 @@ P = {
     "ema_fast": 8,         # 2h EMA span, in steps (entry agreement only)
     "ema_slow": 48,        # 12h EMA span, in steps
     "mom_len": 24,         # entry momentum lookback, in steps (6h)
-    "enter_mom": 0.016,    # enter when 6h momentum above +1.6%
+    "enter_mom": 0.020,    # enter when 6h momentum above +2.0%
     "exit_len": 48,        # exit momentum lookback, in steps (12h)
     "exit_mom": -0.018,    # exit when 12h momentum below -1.8%
-    "off_band": 0.008,     # exit also when close < slow EMA x (1 - band)
+    "off_band": 0.003,     # exit also when close < slow EMA x (1 - band)
     "target_w": 34,        # target position weight, percent of total holdings
     "trail_stop": 0.035,   # sell when close falls 3.5% under the peak close since entry
     "min_hold": 8,         # steps before a trend exit may fire

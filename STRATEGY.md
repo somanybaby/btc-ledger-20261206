@@ -17,7 +17,7 @@ money math is exact integer pBTC, mirroring the official ledger.
 
 An asset is bought only when all three agree:
 
-- 6h momentum above **+1.6%**,
+- 6h momentum above **+2.0%**,
 - the 2h EMA above the 12h EMA,
 - the close above the 12h EMA.
 
@@ -31,7 +31,7 @@ steps of the window, and for 4 steps after the asset's last exit.
 A position is sold in full only when the trend itself breaks:
 
 - 12h momentum below **−1.8%**, or
-- the close under the 12h EMA by more than **0.8%**,
+- the close under the 12h EMA by more than **0.3%**,
 
 and only after an 8-step minimum hold. A single bad candle therefore never closes
 a position; the mid-trend pullbacks that whipsaw faster systems are ridden out.
