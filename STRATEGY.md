@@ -54,8 +54,8 @@ a position; the mid-trend pullbacks that whipsaw faster systems are ridden out.
 
 Nothing in the bot is fitted to the practice window's prices: no dates, no price
 levels, no per-asset switches — the same thresholds face any 288-step window.
-On the practice window it scores 1.0235 (final 1.0466 BTC, drawdown 2.21%); on a
+On the practice window it scores 1.0343 (final 1.0550 BTC, drawdown 1.96%); on a
 geometrically mirrored copy of that window (the same path inverted into a
-downtrend) it scores 0.9505 with a 2.55% worst drawdown, where a buy-and-hold of
+downtrend) it scores 0.9621 with a 1.96% worst drawdown, where a buy-and-hold of
 the same assets scores about 0.82. It gives up a little of a clean uptrend to
 avoid ever riding a downtrend.

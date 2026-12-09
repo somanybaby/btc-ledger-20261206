@@ -98,7 +98,10 @@ class Bot:
             self.btc -= amount
             st.qty += q
             st.entry_step = self.step
-            st.peak_close = self.latest.get(asset, open_)
+            # Seed the trailing-stop peak with the actual fill price: the
+            # pre-entry close can sit far above a gapped-down open and would
+            # falsely trip the stop on the entry step itself.
+            st.peak_close = open_
             st.filled += 1
         else:
             gross = amount * open_ // PBTC
@@ -159,6 +162,11 @@ class Bot:
                 return {"action": "sell", "pct": 100}
             if all(s.qty == 0 and s.pending is None for s in self.assets.values()):
                 self.liquidate = False
+                # The brake spent the drawdown it measured: restart the peak
+                # from the post-liquidation equity (all flat, so equity is the
+                # BTC balance), or the stale peak re-triggers the brake on the
+                # first re-entry and parks the bot for the rest of the window.
+                self.peak_eq = self.equity()
             return HOLD
         if st.pending is not None:
             return HOLD
@@ -243,7 +251,10 @@ def parse(line):
     for v in (open_, close):
         if not (isinstance(v, str) and v.isascii() and v.isdigit() and len(v) <= 20):
             return None
-    return asset, t, int(open_), int(close)
+    o, c = int(open_), int(close)
+    if o <= 0 or c <= 0:
+        return None  # "0" passes isdigit but a zero price would divide by zero
+    return asset, t, o, c
 
 
 def main():

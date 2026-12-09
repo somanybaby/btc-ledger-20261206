@@ -24,8 +24,8 @@ and answers each with one decision line
 Standard library only, fully deterministic.
 
 On the frozen practice window (2026-12-01 → 2026-12-04, 288 steps) the house
-`grade-local` scores it 1,023,490,988,633 pBTC: final BTC 1.0466, worst drawdown
-2.21%, 9 trades.
+`grade-local` scores it 1,034,301,192,949 pBTC: final BTC 1.0550, worst drawdown
+1.96%, 7 trades.
 
 ---
 
